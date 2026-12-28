@@ -476,7 +476,7 @@
     //   https://zenhaeus.github.io/xavier-gift/#code=XXXX-YYYY
     //   https://zenhaeus.github.io/xavier-gift/#https://gift.nebula.tv/...
     //   https://zenhaeus.github.io/xavier-gift/#url=https%3A%2F%2F...&code=XXXX-YYYY
-    const DEFAULT_REDEEM_URL = "https://nebula.tv/redeem";
+    const DEFAULT_REDEEM_URL = "https://nebula.tv/gift/redeem/";
     const STORAGE_KEY = "xavier_nebula_gift";
 
     function isSafeHttpsUrl(value) {
@@ -515,7 +515,9 @@
     const copyBtn = document.getElementById("copy-btn");
 
     if (gift && (isSafeHttpsUrl(gift.url) || gift.code)) {
-      claimBtn.href = isSafeHttpsUrl(gift.url) ? gift.url : DEFAULT_REDEEM_URL;
+      claimBtn.href = isSafeHttpsUrl(gift.url)
+        ? gift.url
+        : `${DEFAULT_REDEEM_URL}?redemption_code=${encodeURIComponent(gift.code)}`;
       claimBtn.style.display = "flex";
       lockedMsg.classList.remove("visible");
 
