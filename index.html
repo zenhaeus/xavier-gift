@@ -3,106 +3,230 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0d1a">
+  <meta name="theme-color" content="#081318">
   <meta name="robots" content="noindex, nofollow">
-  <title>A Gift for Xavier — 1 Year of Nebula</title>
+  <title>Merry Christmas, Xavier</title>
   <style>
     :root {
-      --bg: #070914;
-      --bg-elevated: rgba(20, 24, 48, 0.72);
-      --border: rgba(164, 178, 255, 0.16);
-      --text: #f3f5ff;
-      --muted: #aeb6d9;
-      --accent: #4c8dff;
-      --accent-2: #9b6bff;
-      --accent-3: #36d6e7;
+      --bg-top: #071217;
+      --bg-bottom: #0d1224;
+      --card: rgba(14, 24, 34, 0.72);
+      --border: rgba(243, 207, 122, 0.22);
+      --text: #faf6ec;
+      --muted: #b7c2c9;
+      --gold: #f3cf7a;
+      --gold-deep: #d4a146;
+      --berry: #d85261;
+      --pine: #1f5c4e;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
       min-height: 100%;
-      background-color: var(--bg);
+      background-color: var(--bg-top);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.5;
     }
 
     body {
-      background-image:
-        radial-gradient(620px 420px at 15% -5%, rgba(76, 141, 255, 0.28), transparent 65%),
-        radial-gradient(520px 380px at 90% 10%, rgba(155, 107, 255, 0.26), transparent 62%),
-        radial-gradient(540px 420px at 50% 100%, rgba(54, 214, 231, 0.14), transparent 70%);
-      padding: max(28px, env(safe-area-inset-top)) 20px max(36px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(520px 360px at 50% -8%, rgba(243, 207, 122, 0.16), transparent 65%),
+        radial-gradient(460px 380px at 10% 30%, rgba(31, 92, 78, 0.28), transparent 65%),
+        radial-gradient(420px 360px at 92% 72%, rgba(216, 82, 97, 0.16), transparent 65%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      overflow-x: hidden;
+      min-height: 100svh;
+      position: relative;
+    }
+
+    /* Ambient snow + stars canvas */
+    #sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Radial flash on reveal */
+    .flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 244, 204, 0.65), rgba(243, 207, 122, 0.18) 32%, transparent 66%);
+      opacity: 0;
+      transform: scale(0.4);
+    }
+
+    .flash.go {
+      animation: starburst 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes starburst {
+      0% { opacity: 0; transform: scale(0.35); }
+      25% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 0; transform: scale(1.65); }
+    }
+
+    /* Layout */
+    main {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100svh;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
       display: flex;
+      flex-direction: column;
       justify-content: center;
     }
 
-    main {
-      width: 100%;
-      max-width: 460px;
+    /* Stage 1: Cover / Tap to reveal */
+    .cover {
+      text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 10px;
+      transition: opacity 0.38s ease, transform 0.38s ease;
     }
 
-    .card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 24px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-      animation: fadeUp 0.55s ease-out both;
+    .cover.hide {
+      opacity: 0;
+      transform: scale(0.94);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      justify-content: center;
     }
 
-    .hero {
-      text-align: center;
-      padding: 32px 24px 28px;
+    .star-badge {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(243, 207, 122, 0.24) 0%, rgba(243, 207, 122, 0.04) 70%);
+      border: 1px solid rgba(243, 207, 122, 0.35);
+      box-shadow: 0 0 40px rgba(243, 207, 122, 0.22);
+      animation: float 3.4s ease-in-out infinite;
+      font-size: 2rem;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+      font-weight: 650;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--accent-3);
-      background: rgba(54, 214, 231, 0.1);
-      border: 1px solid rgba(54, 214, 231, 0.26);
-      border-radius: 999px;
-      padding: 5px 12px;
-      margin-bottom: 18px;
+      color: var(--gold);
     }
 
-    h1 {
-      font-size: 2rem;
-      line-height: 1.12;
+    .cover h1 {
+      font-size: 2.15rem;
+      line-height: 1.08;
       letter-spacing: -0.025em;
       font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    h1 span {
-      background: linear-gradient(110deg, #ffffff 10%, #b8d1ff 55%, #c7b2ff 95%);
+      background: linear-gradient(120deg, #fffdf7 0%, #f8e3a8 55%, #f0be67 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 34ch;
-      margin: 0 auto 24px;
+    .reveal-btn {
+      margin-top: 8px;
+      padding: 15px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 240, 196, 0.55);
+      background: linear-gradient(135deg, #f5d788 0%, #d49f42 100%);
+      color: #1a1306;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(243, 207, 122, 0.32);
+      animation: pulse 2.2s ease-in-out infinite;
+      transition: transform 0.14s ease;
+    }
+
+    .reveal-btn:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 10px 28px rgba(243, 207, 122, 0.28); }
+      50% { box-shadow: 0 12px 38px rgba(243, 207, 122, 0.52); }
+    }
+
+    /* Stage 2: Revealed gift */
+    .reveal {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+    }
+
+    .reveal.show {
+      display: flex;
+      animation: cardIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cardIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 22px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 30px 22px 24px;
+    }
+
+    .hero .eyebrow {
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .hero h2 {
+      font-size: 1.75rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .gift-name {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 22px;
     }
 
     .cta {
@@ -113,29 +237,27 @@
       width: 100%;
       padding: 15px 20px;
       border-radius: 14px;
-      border: none;
       text-decoration: none;
-      color: #ffffff;
-      font-weight: 650;
       font-size: 1rem;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-      box-shadow: 0 10px 28px rgba(88, 120, 255, 0.38);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      font-weight: 700;
+      color: #1a1306;
+      background: linear-gradient(135deg, #f6d98c 0%, #d4a146 100%);
+      box-shadow: 0 10px 26px rgba(243, 207, 122, 0.28);
+      transition: transform 0.14s ease;
     }
 
     .cta:active {
       transform: scale(0.98);
-      box-shadow: 0 6px 18px rgba(88, 120, 255, 0.3);
     }
 
     .code-wrap {
-      margin-top: 14px;
+      margin-top: 12px;
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(7, 9, 20, 0.55);
-      border: 1px dashed rgba(164, 178, 255, 0.32);
+      background: rgba(7, 14, 20, 0.55);
+      border: 1px dashed rgba(243, 207, 122, 0.35);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 0.85rem;
@@ -147,16 +269,16 @@
 
     .code-value {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      color: #dce4ff;
+      color: #fff3d1;
       letter-spacing: 0.04em;
       overflow-wrap: anywhere;
     }
 
     .copy-btn {
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: rgba(243, 207, 122, 0.14);
+      border: 1px solid rgba(243, 207, 122, 0.35);
+      color: var(--gold);
       font-size: 0.78rem;
       font-weight: 600;
       padding: 6px 10px;
@@ -164,168 +286,161 @@
       cursor: pointer;
     }
 
-    .note {
+    .from {
       margin-top: 18px;
+      font-size: 0.86rem;
       color: var(--muted);
-      font-size: 0.88rem;
     }
 
-    .section-title {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.11em;
+    /* Compact starter picks */
+    .picks-card {
+      padding: 18px 18px 16px;
+    }
+
+    .picks-label {
+      font-size: 0.7rem;
       font-weight: 650;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+      padding-left: 2px;
     }
 
     .picks {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
 
     .pick {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       text-decoration: none;
       color: inherit;
-      background: rgba(7, 9, 20, 0.45);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      background: rgba(7, 14, 20, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      padding: 11px 13px;
+      transition: border-color 0.15s ease, transform 0.14s ease;
     }
 
     .pick:active {
       transform: scale(0.99);
-      border-color: rgba(164, 178, 255, 0.4);
+      border-color: rgba(243, 207, 122, 0.4);
     }
 
-    .pick-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--accent-3);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 4px;
+    .pick-left {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
     .pick-name {
-      font-size: 1.02rem;
+      font-size: 0.94rem;
       font-weight: 650;
-      margin-bottom: 3px;
-    }
-
-    .pick-desc {
-      font-size: 0.87rem;
-      color: var(--muted);
-    }
-
-    .sig {
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--muted);
-      padding: 6px 12px 0;
-    }
-
-    .sig strong {
       color: var(--text);
-      font-weight: 600;
     }
 
-    .tiny {
-      text-align: center;
-      font-size: 0.74rem;
-      color: rgba(174, 182, 217, 0.6);
-      margin-top: 6px;
+    .pick-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .pick-arrow {
+      color: var(--gold);
+      font-size: 0.95rem;
+      flex-shrink: 0;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .card { animation: none; }
+      .star-badge, .reveal-btn { animation: none; }
+      .flash.go { animation: none; }
+      .reveal.show { animation: none; opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="flash" class="flash" aria-hidden="true"></div>
+
   <main>
-    <section class="card hero">
-      <div class="eyebrow">✦ NFC Gift Card</div>
-      <h1><span>Merry Christmas, Xavier!</span></h1>
-      <p class="subtitle">
-        A full year of <strong>Nebula</strong>—ad-free video essays, deep dives, and smart originals made by independent creators.
-      </p>
-
-      <a id="claim-btn" class="cta" href="https://nebula.tv/" target="_blank" rel="noopener noreferrer" style="display: none;">
-        Claim 1 Year of Nebula →
-      </a>
-
-      <div id="locked-msg" class="code-wrap visible" style="justify-content: center; text-align: center; color: var(--muted);">
-        Tap your NFC gift card with your iPhone to unlock your claim link.
-      </div>
-
-      <div id="code-wrap" class="code-wrap" aria-live="polite">
-        <span id="code-value" class="code-value"></span>
-        <button id="copy-btn" class="copy-btn" type="button">Copy</button>
-      </div>
-
-      <p class="note">
-        No ads, no AI slop—just genuinely interesting rabbit holes.
-      </p>
+    <!-- Stage 1: Tap to reveal -->
+    <section id="cover" class="cover">
+      <div class="star-badge" aria-hidden="true">✦</div>
+      <div class="eyebrow">Secret Santa</div>
+      <h1>Merry Christmas,<br>Xavier</h1>
+      <button id="reveal-btn" class="reveal-btn" type="button">Tap to Reveal →</button>
     </section>
 
-    <section class="card" style="animation-delay: 0.08s;">
-      <div class="section-title">3 Starter Picks for You</div>
-      <div class="picks">
-        <a class="pick" href="https://nebula.tv/tastinghistory" target="_blank" rel="noopener noreferrer">
-          <div class="pick-tag">Food &amp; History</div>
-          <div class="pick-name">Tasting History with Max Miller</div>
-          <div class="pick-desc">Fascinating stories behind iconic dishes—zero cooking required on your end.</div>
+    <!-- Stage 2: Gift card -->
+    <section id="reveal" class="reveal" aria-live="polite">
+      <div class="card hero">
+        <div class="eyebrow">🎄 Merry Christmas</div>
+        <h2>For You, Xavier</h2>
+        <div class="gift-name">1 Year of Nebula</div>
+
+        <a id="claim-btn" class="cta" href="https://nebula.tv/redeem" target="_blank" rel="noopener noreferrer" style="display: none;">
+          Claim Gift →
         </a>
 
-        <a class="pick" href="https://nebula.tv/jetlag" target="_blank" rel="noopener noreferrer">
-          <div class="pick-tag">Travel &amp; Strategy</div>
-          <div class="pick-name">Jet Lag: The Game</div>
-          <div class="pick-desc">Clever, fast-paced globe-trotting challenges. Great to watch together.</div>
-        </a>
+        <div id="locked-msg" class="code-wrap visible" style="justify-content: center; text-align: center; color: var(--muted);">
+          Tap your NFC tag to unlock.
+        </div>
 
-        <a class="pick" href="https://nebula.tv/wendover" target="_blank" rel="noopener noreferrer">
-          <div class="pick-tag">Deep Dives</div>
-          <div class="pick-name">Wendover Productions</div>
-          <div class="pick-desc">Sharp, cinematic explainers on logistics, cities, aviation, and how the world works.</div>
-        </a>
+        <div id="code-wrap" class="code-wrap">
+          <span id="code-value" class="code-value"></span>
+          <button id="copy-btn" class="copy-btn" type="button">Copy</button>
+        </div>
+
+        <p class="from">— Joey</p>
+      </div>
+
+      <div class="card picks-card">
+        <div class="picks-label">Start Here</div>
+        <div class="picks">
+          <a class="pick" href="https://nebula.tv/tastinghistory" target="_blank" rel="noopener noreferrer">
+            <div class="pick-left">
+              <span class="pick-name">Tasting History</span>
+              <span class="pick-meta">Food &amp; history</span>
+            </div>
+            <span class="pick-arrow">→</span>
+          </a>
+
+          <a class="pick" href="https://nebula.tv/jetlag" target="_blank" rel="noopener noreferrer">
+            <div class="pick-left">
+              <span class="pick-name">Jet Lag: The Game</span>
+              <span class="pick-meta">Travel &amp; strategy</span>
+            </div>
+            <span class="pick-arrow">→</span>
+          </a>
+
+          <a class="pick" href="https://nebula.tv/wendover" target="_blank" rel="noopener noreferrer">
+            <div class="pick-left">
+              <span class="pick-name">Wendover Productions</span>
+              <span class="pick-meta">Deep dives</span>
+            </div>
+            <span class="pick-arrow">→</span>
+          </a>
+        </div>
       </div>
     </section>
-
-    <footer>
-      <p class="sig">With love from <strong>Joey, Anne-Claire &amp; Solène</strong></p>
-      <p class="tiny">Tap this tag anytime to revisit your starter picks.</p>
-    </footer>
   </main>
 
   <script>
-    // Secret lives ONLY in the NFC tag's URL #fragment — never in HTML, git, or server logs.
-    // Supported NFC tag URL formats:
-    //   https://yoursite.com/#code=XXXX-YYYY
-    //   https://yoursite.com/#url=https%3A%2F%2Fgift.nebula.tv%2F...
-    //   https://yoursite.com/#url=https%3A%2F%2F...&code=XXXX-YYYY
-    //   https://yoursite.com/#https://gift.nebula.tv/...
+    // --- Secret extraction from NFC URL #fragment ---
+    // Supported formats:
+    //   https://zenhaeus.github.io/xavier-gift/#code=XXXX-YYYY
+    //   https://zenhaeus.github.io/xavier-gift/#https://gift.nebula.tv/...
+    //   https://zenhaeus.github.io/xavier-gift/#url=https%3A%2F%2F...&code=XXXX-YYYY
     const DEFAULT_REDEEM_URL = "https://nebula.tv/redeem";
     const STORAGE_KEY = "xavier_nebula_gift";
 
     function isSafeHttpsUrl(value) {
       try {
-        const parsed = new URL(value);
-        return parsed.protocol === "https:";
+        return new URL(value).protocol === "https:";
       } catch {
         return false;
       }
@@ -334,28 +449,16 @@
     function parseGiftFromHash(rawHash) {
       const hash = rawHash.startsWith("#") ? rawHash.slice(1) : rawHash;
       if (!hash) return null;
-
-      // Shortcut: allow bare https:// URL directly after #
-      if (hash.startsWith("https://")) {
-        return { url: hash, code: "" };
-      }
-
+      if (hash.startsWith("https://")) return { url: hash, code: "" };
       const params = new URLSearchParams(hash);
       const url = (params.get("url") || "").trim();
       const code = (params.get("code") || "").trim();
-      if (!url && !code) return null;
-
-      return { url, code };
+      return (url || code) ? { url, code } : null;
     }
 
     let gift = parseGiftFromHash(window.location.hash);
-
     if (gift) {
-      // Cache for this tab so reloading still works after cleaning the address bar
-      try {
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(gift));
-      } catch {}
-      // Clean the secret out of the Safari address bar immediately
+      try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(gift)); } catch {}
       history.replaceState(null, "", window.location.pathname + window.location.search);
     } else {
       try {
@@ -371,15 +474,13 @@
     const copyBtn = document.getElementById("copy-btn");
 
     if (gift && (isSafeHttpsUrl(gift.url) || gift.code)) {
-      const targetUrl = isSafeHttpsUrl(gift.url) ? gift.url : DEFAULT_REDEEM_URL;
-      claimBtn.href = targetUrl;
+      claimBtn.href = isSafeHttpsUrl(gift.url) ? gift.url : DEFAULT_REDEEM_URL;
       claimBtn.style.display = "flex";
       lockedMsg.classList.remove("visible");
 
       if (gift.code) {
         codeValue.textContent = gift.code;
         codeWrap.classList.add("visible");
-
         copyBtn.addEventListener("click", async () => {
           try {
             await navigator.clipboard.writeText(gift.code);
@@ -391,6 +492,131 @@
         });
       }
     }
+
+    // --- Calm snowfall + twinkling stars + starburst sparkle burst ---
+    const canvas = document.getElementById("sky");
+    const ctx = canvas.getContext("2d");
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let W = 0, H = 0, dpr = 1;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    const flakes = Array.from({ length: 48 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 2 + 0.8,
+      s: Math.random() * 0.55 + 0.25,
+      d: Math.random() * Math.PI * 2,
+      a: Math.random() * 0.55 + 0.25
+    }));
+
+    const stars = Array.from({ length: 26 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H * 0.72,
+      r: Math.random() * 1.4 + 0.5,
+      p: Math.random() * Math.PI * 2,
+      sp: Math.random() * 0.025 + 0.012
+    }));
+
+    const sparks = [];
+    function triggerBurst() {
+      if (prefersReduced) return;
+      const cx = W / 2, cy = H * 0.44;
+      const colors = ["#fff7d6", "#f3cf7a", "#ffffff", "#e2a856"];
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.2;
+        const speed = 2.6 + Math.random() * 5.2;
+        sparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.8,
+          r: Math.random() * 2.6 + 1.2,
+          life: 1,
+          decay: 0.014 + Math.random() * 0.014,
+          color: colors[i % colors.length]
+        });
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Twinkling stars
+      for (const st of stars) {
+        st.p += st.sp;
+        const alpha = 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(st.p));
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255, 241, 200, ${alpha.toFixed(3)})`;
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Snowflakes
+      for (const f of flakes) {
+        if (!prefersReduced) {
+          f.y += f.s;
+          f.d += 0.008;
+          f.x += Math.sin(f.d) * 0.32;
+          if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+          if (f.x > W + 6) f.x = -6;
+          if (f.x < -6) f.x = W + 6;
+        }
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.a.toFixed(3)})`;
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Reveal sparks
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vx *= 0.96;
+        sp.vy = sp.vy * 0.96 + 0.08;
+        sp.life -= sp.decay;
+        if (sp.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = sp.life;
+        ctx.beginPath();
+        ctx.fillStyle = sp.color;
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      if (!prefersReduced) requestAnimationFrame(draw);
+    }
+    draw();
+
+    // --- Tap to reveal ---
+    const cover = document.getElementById("cover");
+    const reveal = document.getElementById("reveal");
+    const revealBtn = document.getElementById("reveal-btn");
+    const flash = document.getElementById("flash");
+
+    revealBtn.addEventListener("click", () => {
+      if (navigator.vibrate) navigator.vibrate(15);
+      flash.classList.add("go");
+      triggerBurst();
+      cover.classList.add("hide");
+      setTimeout(() => {
+        cover.style.display = "none";
+        reveal.classList.add("show");
+      }, 180);
+    });
   </script>
 </body>
 </html>
