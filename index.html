@@ -55,6 +55,15 @@
       z-index: 0;
     }
 
+    #fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
     .flash {
       position: fixed;
       inset: 0;
@@ -407,6 +416,7 @@
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
   <div id="flash" class="flash" aria-hidden="true"></div>
 
   <main>
@@ -649,9 +659,11 @@
       });
     }
 
-    // --- 3. Snow, twinkling stars, shooting star comet, shockwave & multi-wave fireworks ---
+    // --- 3. Snow & stars (background) + comet, shockwave & multi-wave fireworks (foreground) ---
     const canvas = document.getElementById("sky");
     const ctx = canvas.getContext("2d");
+    const fxCanvas = document.getElementById("fx");
+    const fxCtx = fxCanvas.getContext("2d");
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let W = 0, H = 0, dpr = 1;
@@ -662,6 +674,9 @@
       canvas.width = Math.floor(W * dpr);
       canvas.height = Math.floor(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fxCanvas.width = Math.floor(W * dpr);
+      fxCanvas.height = Math.floor(H * dpr);
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
     window.addEventListener("resize", resize);
@@ -733,8 +748,9 @@
 
     function draw(now = performance.now()) {
       ctx.clearRect(0, 0, W, H);
+      fxCtx.clearRect(0, 0, W, H);
 
-      // Twinkling stars
+      // Twinkling stars (background)
       for (const st of stars) {
         st.p += st.sp;
         const alpha = 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(st.p));
@@ -744,7 +760,7 @@
         ctx.fill();
       }
 
-      // Snowflakes
+      // Snowflakes (background)
       for (const f of flakes) {
         if (!prefersReduced) {
           f.y += f.s;
@@ -760,7 +776,7 @@
         ctx.fill();
       }
 
-      // Shooting star comet
+      // Shooting star comet (foreground)
       if (comet) {
         const rawT = (now - comet.startTime) / comet.durationMs;
         const t = Math.min(rawT, 1);
@@ -776,24 +792,24 @@
           const p0 = comet.trail[i - 1];
           const p1 = comet.trail[i];
           const k = i / comet.trail.length;
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(255, 224, 148, ${(k * 0.9).toFixed(3)})`;
-          ctx.lineWidth = 1.2 + k * 5.2;
-          ctx.lineCap = "round";
-          ctx.moveTo(p0.x, p0.y);
-          ctx.lineTo(p1.x, p1.y);
-          ctx.stroke();
+          fxCtx.beginPath();
+          fxCtx.strokeStyle = `rgba(255, 224, 148, ${(k * 0.9).toFixed(3)})`;
+          fxCtx.lineWidth = 1.2 + k * 5.2;
+          fxCtx.lineCap = "round";
+          fxCtx.moveTo(p0.x, p0.y);
+          fxCtx.lineTo(p1.x, p1.y);
+          fxCtx.stroke();
         }
 
         // Comet head glow
-        const grad = ctx.createRadialGradient(x, y, 0, x, y, 24);
+        const grad = fxCtx.createRadialGradient(x, y, 0, x, y, 24);
         grad.addColorStop(0, "rgba(255, 252, 232, 1)");
         grad.addColorStop(0.35, "rgba(243, 207, 122, 0.85)");
         grad.addColorStop(1, "rgba(243, 207, 122, 0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(x, y, 24, 0, Math.PI * 2);
-        ctx.fill();
+        fxCtx.fillStyle = grad;
+        fxCtx.beginPath();
+        fxCtx.arc(x, y, 24, 0, Math.PI * 2);
+        fxCtx.fill();
 
         // Shedding embers
         if (Math.random() < 0.8) {
@@ -816,7 +832,7 @@
         }
       }
 
-      // Shockwaves
+      // Shockwaves (foreground)
       for (let i = shockwaves.length - 1; i >= 0; i--) {
         const sw = shockwaves[i];
         sw.r += (sw.maxR - sw.r) * 0.14;
@@ -825,17 +841,17 @@
           shockwaves.splice(i, 1);
           continue;
         }
-        ctx.save();
-        ctx.globalAlpha = sw.life * 0.7;
-        ctx.strokeStyle = sw.color;
-        ctx.lineWidth = 2.6 * sw.life;
-        ctx.beginPath();
-        ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
+        fxCtx.save();
+        fxCtx.globalAlpha = sw.life * 0.7;
+        fxCtx.strokeStyle = sw.color;
+        fxCtx.lineWidth = 2.6 * sw.life;
+        fxCtx.beginPath();
+        fxCtx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+        fxCtx.stroke();
+        fxCtx.restore();
       }
 
-      // Firework sparks with trails
+      // Firework sparks with trails (foreground)
       for (let i = sparks.length - 1; i >= 0; i--) {
         const sp = sparks[i];
         sp.px = sp.x;
@@ -851,19 +867,19 @@
           continue;
         }
         const flicker = 0.78 + 0.22 * Math.sin(sp.twinkle);
-        ctx.globalAlpha = Math.max(0, sp.life * flicker);
-        ctx.strokeStyle = sp.color;
-        ctx.lineWidth = sp.r;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.moveTo(sp.px, sp.py);
-        ctx.lineTo(sp.x, sp.y);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.fillStyle = sp.color;
-        ctx.arc(sp.x, sp.y, sp.r * 0.65, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1;
+        fxCtx.globalAlpha = Math.max(0, sp.life * flicker);
+        fxCtx.strokeStyle = sp.color;
+        fxCtx.lineWidth = sp.r;
+        fxCtx.lineCap = "round";
+        fxCtx.beginPath();
+        fxCtx.moveTo(sp.px, sp.py);
+        fxCtx.lineTo(sp.x, sp.y);
+        fxCtx.stroke();
+        fxCtx.beginPath();
+        fxCtx.fillStyle = sp.color;
+        fxCtx.arc(sp.x, sp.y, sp.r * 0.65, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.globalAlpha = 1;
       }
 
       if (!prefersReduced) requestAnimationFrame(draw);
