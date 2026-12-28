@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d1a">
+  <meta name="robots" content="noindex, nofollow">
+  <title>A Gift for Xavier — 1 Year of Nebula</title>
+  <style>
+    :root {
+      --bg: #070914;
+      --bg-elevated: rgba(20, 24, 48, 0.72);
+      --border: rgba(164, 178, 255, 0.16);
+      --text: #f3f5ff;
+      --muted: #aeb6d9;
+      --accent: #4c8dff;
+      --accent-2: #9b6bff;
+      --accent-3: #36d6e7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    body {
+      background-image:
+        radial-gradient(620px 420px at 15% -5%, rgba(76, 141, 255, 0.28), transparent 65%),
+        radial-gradient(520px 380px at 90% 10%, rgba(155, 107, 255, 0.26), transparent 62%),
+        radial-gradient(540px 420px at 50% 100%, rgba(54, 214, 231, 0.14), transparent 70%);
+      padding: max(28px, env(safe-area-inset-top)) 20px max(36px, env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+    }
+
+    main {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      animation: fadeUp 0.55s ease-out both;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 32px 24px 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-3);
+      background: rgba(54, 214, 231, 0.1);
+      border: 1px solid rgba(54, 214, 231, 0.26);
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 span {
+      background: linear-gradient(110deg, #ffffff 10%, #b8d1ff 55%, #c7b2ff 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 34ch;
+      margin: 0 auto 24px;
+    }
+
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 14px;
+      border: none;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 650;
+      font-size: 1rem;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      box-shadow: 0 10px 28px rgba(88, 120, 255, 0.38);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cta:active {
+      transform: scale(0.98);
+      box-shadow: 0 6px 18px rgba(88, 120, 255, 0.3);
+    }
+
+    .code-wrap {
+      margin-top: 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(7, 9, 20, 0.55);
+      border: 1px dashed rgba(164, 178, 255, 0.32);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .code-wrap.visible {
+      display: flex;
+    }
+
+    .code-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #dce4ff;
+      letter-spacing: 0.04em;
+      overflow-wrap: anywhere;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      font-weight: 650;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .picks {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pick {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(7, 9, 20, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .pick:active {
+      transform: scale(0.99);
+      border-color: rgba(164, 178, 255, 0.4);
+    }
+
+    .pick-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .pick-name {
+      font-size: 1.02rem;
+      font-weight: 650;
+      margin-bottom: 3px;
+    }
+
+    .pick-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .sig {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      padding: 6px 12px 0;
+    }
+
+    .sig strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .tiny {
+      text-align: center;
+      font-size: 0.74rem;
+      color: rgba(174, 182, 217, 0.6);
+      margin-top: 6px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card hero">
+      <div class="eyebrow">✦ NFC Gift Card</div>
+      <h1><span>Merry Christmas, Xavier!</span></h1>
+      <p class="subtitle">
+        A full year of <strong>Nebula</strong>—ad-free video essays, deep dives, and smart originals made by independent creators.
+      </p>
+
+      <a id="claim-btn" class="cta" href="https://nebula.tv/" target="_blank" rel="noopener noreferrer" style="display: none;">
+        Claim 1 Year of Nebula →
+      </a>
+
+      <div id="locked-msg" class="code-wrap visible" style="justify-content: center; text-align: center; color: var(--muted);">
+        Tap your NFC gift card with your iPhone to unlock your claim link.
+      </div>
+
+      <div id="code-wrap" class="code-wrap" aria-live="polite">
+        <span id="code-value" class="code-value"></span>
+        <button id="copy-btn" class="copy-btn" type="button">Copy</button>
+      </div>
+
+      <p class="note">
+        No ads, no AI slop—just genuinely interesting rabbit holes.
+      </p>
+    </section>
+
+    <section class="card" style="animation-delay: 0.08s;">
+      <div class="section-title">3 Starter Picks for You</div>
+      <div class="picks">
+        <a class="pick" href="https://nebula.tv/tastinghistory" target="_blank" rel="noopener noreferrer">
+          <div class="pick-tag">Food &amp; History</div>
+          <div class="pick-name">Tasting History with Max Miller</div>
+          <div class="pick-desc">Fascinating stories behind iconic dishes—zero cooking required on your end.</div>
+        </a>
+
+        <a class="pick" href="https://nebula.tv/jetlag" target="_blank" rel="noopener noreferrer">
+          <div class="pick-tag">Travel &amp; Strategy</div>
+          <div class="pick-name">Jet Lag: The Game</div>
+          <div class="pick-desc">Clever, fast-paced globe-trotting challenges. Great to watch together.</div>
+        </a>
+
+        <a class="pick" href="https://nebula.tv/wendover" target="_blank" rel="noopener noreferrer">
+          <div class="pick-tag">Deep Dives</div>
+          <div class="pick-name">Wendover Productions</div>
+          <div class="pick-desc">Sharp, cinematic explainers on logistics, cities, aviation, and how the world works.</div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p class="sig">With love from <strong>Joey, Anne-Claire &amp; Solène</strong></p>
+      <p class="tiny">Tap this tag anytime to revisit your starter picks.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Secret lives ONLY in the NFC tag's URL #fragment — never in HTML, git, or server logs.
+    // Supported NFC tag URL formats:
+    //   https://yoursite.com/#code=XXXX-YYYY
+    //   https://yoursite.com/#url=https%3A%2F%2Fgift.nebula.tv%2F...
+    //   https://yoursite.com/#url=https%3A%2F%2F...&code=XXXX-YYYY
+    //   https://yoursite.com/#https://gift.nebula.tv/...
+    const DEFAULT_REDEEM_URL = "https://nebula.tv/redeem";
+    const STORAGE_KEY = "xavier_nebula_gift";
+
+    function isSafeHttpsUrl(value) {
+      try {
+        const parsed = new URL(value);
+        return parsed.protocol === "https:";
+      } catch {
+        return false;
+      }
+    }
+
+    function parseGiftFromHash(rawHash) {
+      const hash = rawHash.startsWith("#") ? rawHash.slice(1) : rawHash;
+      if (!hash) return null;
+
+      // Shortcut: allow bare https:// URL directly after #
+      if (hash.startsWith("https://")) {
+        return { url: hash, code: "" };
+      }
+
+      const params = new URLSearchParams(hash);
+      const url = (params.get("url") || "").trim();
+      const code = (params.get("code") || "").trim();
+      if (!url && !code) return null;
+
+      return { url, code };
+    }
+
+    let gift = parseGiftFromHash(window.location.hash);
+
+    if (gift) {
+      // Cache for this tab so reloading still works after cleaning the address bar
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(gift));
+      } catch {}
+      // Clean the secret out of the Safari address bar immediately
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    } else {
+      try {
+        const saved = sessionStorage.getItem(STORAGE_KEY);
+        if (saved) gift = JSON.parse(saved);
+      } catch {}
+    }
+
+    const claimBtn = document.getElementById("claim-btn");
+    const lockedMsg = document.getElementById("locked-msg");
+    const codeWrap = document.getElementById("code-wrap");
+    const codeValue = document.getElementById("code-value");
+    const copyBtn = document.getElementById("copy-btn");
+
+    if (gift && (isSafeHttpsUrl(gift.url) || gift.code)) {
+      const targetUrl = isSafeHttpsUrl(gift.url) ? gift.url : DEFAULT_REDEEM_URL;
+      claimBtn.href = targetUrl;
+      claimBtn.style.display = "flex";
+      lockedMsg.classList.remove("visible");
+
+      if (gift.code) {
+        codeValue.textContent = gift.code;
+        codeWrap.classList.add("visible");
+
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(gift.code);
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => (copyBtn.textContent = "Copy"), 1800);
+          } catch {
+            copyBtn.textContent = "Select code";
+          }
+        });
+      }
+    }
+  </script>
+</body>
+</html>
