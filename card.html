@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printable NFC Gift Card — Xavier</title>
+  <style>
+    :root {
+      --card-bg: #fbf8f1;
+      --card-ink: #122422;
+      --card-muted: #5a6b68;
+      --card-accent: #b88a35;
+      --card-border: rgba(184, 138, 53, 0.55);
+      --ring-bg: rgba(184, 138, 53, 0.06);
+      --cut: rgba(18, 36, 34, 0.25);
+    }
+
+    body.dark {
+      --card-bg: #08151a;
+      --card-ink: #faf5e8;
+      --card-muted: #9eb0b5;
+      --card-accent: #e5be6a;
+      --card-border: rgba(229, 190, 106, 0.5);
+      --ring-bg: rgba(229, 190, 106, 0.07);
+      --cut: rgba(250, 245, 232, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Georgia, serif;
+      background: #e9e6de;
+      color: #1f2423;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+      gap: 20px;
+    }
+
+    /* Screen-only toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #d7d2c7;
+      border-radius: 999px;
+      padding: 8px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.86rem;
+    }
+
+    .toolbar button {
+      border: 1px solid #d0c9bc;
+      background: #f8f6f2;
+      color: #1f2423;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .toolbar button.primary {
+      background: #122422;
+      color: #f8f2e2;
+      border-color: #122422;
+    }
+
+    .hint {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.8rem;
+      color: #5b5e5d;
+      text-align: center;
+      max-width: 560px;
+    }
+
+    /* Folded A6-ish spread (176mm x 125mm => two 88mm x 125mm panels) */
+    .sheet {
+      display: flex;
+      background: var(--card-bg);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.18);
+      position: relative;
+      outline: 1px dashed var(--cut);
+      outline-offset: 0;
+    }
+
+    .panel {
+      width: 88mm;
+      height: 125mm;
+      padding: 7mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Subtle fold guide down the middle */
+    .panel.front::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4mm;
+      bottom: 4mm;
+      border-left: 1px dashed var(--cut);
+    }
+
+    .frame {
+      flex: 1;
+      border: 1px solid var(--card-border);
+      border-radius: 2mm;
+      padding: 10mm 8mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+    }
+
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 1.6mm;
+      border: 0.5px solid var(--card-border);
+      border-radius: 1.2mm;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .star {
+      color: var(--card-accent);
+      font-size: 20pt;
+      line-height: 1;
+      margin-top: 2mm;
+    }
+
+    .front-center {
+      display: flex;
+      flex-direction: column;
+      gap: 4mm;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 7pt;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--card-accent);
+      font-weight: 700;
+    }
+
+    .title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22pt;
+      line-height: 1.15;
+      font-weight: 400;
+      color: var(--card-ink);
+      letter-spacing: -0.01em;
+    }
+
+    .name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 20pt;
+      color: var(--card-accent);
+      margin-top: -1mm;
+    }
+
+    .from {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 8.5pt;
+      letter-spacing: 0.08em;
+      color: var(--card-muted);
+      margin-bottom: 1mm;
+    }
+
+    /* Back panel: NFC target */
+    .tap-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13pt;
+      color: var(--card-ink);
+      margin-top: 3mm;
+    }
+
+    .nfc-zone {
+      width: 34mm;
+      height: 34mm;
+      border-radius: 50%;
+      border: 1px dashed var(--card-accent);
+      background: var(--ring-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5mm;
+      color: var(--card-accent);
+    }
+
+    .nfc-zone svg {
+      width: 11mm;
+      height: 11mm;
+    }
+
+    .nfc-zone span {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 5.5pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--card-muted);
+    }
+
+    .tap-notes {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 7pt;
+      line-height: 1.55;
+      color: var(--card-muted);
+      margin-bottom: 1.5mm;
+    }
+
+    .tap-notes strong {
+      color: var(--card-ink);
+      font-weight: 600;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        min-height: 100vh;
+        justify-content: center;
+      }
+      .toolbar, .hint {
+        display: none !important;
+      }
+      .sheet {
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .panel, .frame, .nfc-zone {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" id="toggle-theme">Switch to Dark Pine</button>
+    <button type="button" class="primary" onclick="window.print()">Print Card (A4)</button>
+  </div>
+
+  <p class="hint">
+    Print at <strong>100% scale</strong> on thick paper/cardstock, cut along the outer dashed border, fold in half down the center line, and stick your NFC tag over the circular target on the back.
+  </p>
+
+  <!-- Folded card spread: Left = Back (NFC target), Right = Front -->
+  <div class="sheet" aria-label="Printable folded Christmas NFC gift card">
+    <section class="panel back">
+      <div class="frame">
+        <div class="eyebrow">How to Open</div>
+        <div class="tap-title">Tap your iPhone here</div>
+
+        <div class="nfc-zone" aria-label="Place NFC sticker inside this circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M8.5 14.5a5 5 0 0 1 0-5" />
+            <path d="M12 16.5a8.5 8.5 0 0 1 0-9" />
+            <path d="M15.5 18.5a12 12 0 0 1 0-13" />
+          </svg>
+          <span>Tap Here</span>
+        </div>
+
+        <div class="tap-notes">
+          Hold the <strong>top edge</strong> of an awake iPhone<br>
+          against the circle.<br>
+          <strong>Sound on</strong> · No app needed
+        </div>
+      </div>
+    </section>
+
+    <section class="panel front">
+      <div class="frame">
+        <div class="star" aria-hidden="true">✦</div>
+
+        <div class="front-center">
+          <div class="eyebrow">Secret Santa</div>
+          <div class="title">Merry<br>Christmas,</div>
+          <div class="name">Xavier</div>
+        </div>
+
+        <div class="from">— Joey</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const btn = document.getElementById("toggle-theme");
+    btn.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark");
+      btn.textContent = isDark ? "Switch to Ivory" : "Switch to Dark Pine";
+    });
+  </script>
+</body>
+</html>
